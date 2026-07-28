@@ -15,7 +15,7 @@
 docker compose up -d --build
 ```
 
-SmartFix/FastGPT 凭据已经写入 `docker-compose.yml`，不需要准备 `.env`。服务默认只绑定到本机 `127.0.0.1:18080`，检查服务：
+SmartFix/FastGPT 凭据已经写入 `docker-compose.yml`，不需要准备 `.env`。服务默认监听宿主机 `18080` 端口；本机可通过 `127.0.0.1:18080` 检查，其他同网段容器或设备可使用服务器 IP 调用。
 
 ```bash
 curl http://127.0.0.1:18080/health
@@ -25,7 +25,7 @@ docker compose logs -f smartfix-fastgpt
 
 本工作机的 `8080` 已被其他服务占用，因此使用 `18080`；换到空闲主机时可在 `docker-compose.yml` 中改回 `8080`。
 
-如果需要从其他机器访问，把 `docker-compose.yml` 端口映射中的 `127.0.0.1` 改成 `0.0.0.0`（或服务器内网地址）；生产环境建议在前面放 Nginx/Caddy，并在防火墙中只放行必要来源。
+同机 FastGPT 工作流应使用服务器内网 IP，例如 `http://192.168.1.171:18080`，不要使用 `127.0.0.1:18080`，因为工作流运行在 FastGPT 容器内部。生产环境建议在防火墙中只放行必要来源。
 
 ## 路由预览
 

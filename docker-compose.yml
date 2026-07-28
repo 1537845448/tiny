@@ -26,7 +26,7 @@ services:
       PORT: "8080"
       WEB_CONCURRENCY: "${WEB_CONCURRENCY:-1}"
     ports:
-      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-18080}:8080"
+      - "${HOST_BIND:-0.0.0.0}:${HOST_PORT:-18080}:8080"
     init: true
     restart: unless-stopped
     read_only: true
