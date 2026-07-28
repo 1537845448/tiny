@@ -7,6 +7,7 @@ services:
       dockerfile: Dockerfile
       args:
         PYTHON_IMAGE: "${PYTHON_IMAGE:-dockerproxy.net/library/python:3.12-slim-bookworm}"
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}"
     image: smartfix-fastgpt-middleware:latest
     environment:
       UPSTREAM_BASE_URL: "https://smartfix.tianyidl.com"
