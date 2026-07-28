@@ -1,0 +1,37 @@
+name: smartfix-fastgpt
+
+services:
+  smartfix-fastgpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_IMAGE: "${PYTHON_IMAGE:-dockerproxy.net/library/python:3.12-slim-bookworm}"
+    image: smartfix-fastgpt-middleware:latest
+    environment:
+      UPSTREAM_BASE_URL: "https://smartfix.tianyidl.com"
+      UPSTREAM_TOKEN: "WfNDN8322N1NtCTiMXCch8ktjWSdiW6BeHbpipHtxSjSM54c6TeQcxrEbzSkAewBpjBziyjyntAEz0j7xh6Bj2SBJK68Ba0kAsMEwkrj6PmeEidPhX6mfQBp3SJSkynZ"
+      TICKET_ZIP_PATH: "/api/maintenance/publics/gpt/noAuth/downloadTiketDataZip"
+      FASTGPT_BASE_URL: "https://www.tianyizdxt.cn"
+      FASTGPT_API_KEY: "openapi-aM5V36TDAxatrq0uI8FGalZtmXz8hqU7VF1JYIwzkX7prRXb9LJA"
+      FASTGPT_DATASET_ID: "6a66d0ea93539733a5f6fa0b"
+      FASTGPT_ROUTER_DATASET_ID: "6a67025a93539733a5f72293"
+      FASTGPT_PARENT_ID_TICKET: ""
+      FASTGPT_PARENT_ID_KB: ""
+      DEFAULT_TRAINING_TYPE: "chunk"
+      DEFAULT_CHUNK_SIZE: "512"
+      HTTP_TIMEOUT_SECONDS: "300"
+      # Keep the container port stable; HOST_PORT controls the host side.
+      PORT: "8080"
+      WEB_CONCURRENCY: "${WEB_CONCURRENCY:-1}"
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-18080}:8080"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__/
+*.py[cod]
+*.log
+*.lock
+tests/
+README*~
+*.docx
+*.pdf
+*.md
+*.json
